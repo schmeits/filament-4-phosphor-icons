@@ -2,6 +2,10 @@
 
 All notable changes to `filament-4-phosphor-icons` will be documented in this file.
 
+## Unreleased - 2026-12-14
+
+- CI: the PHP 8.2 jobs failed because every Pint release without a security advisory requires PHP 8.3. The test jobs no longer install Pint, which they do not use.
+
 ## 1.1.0 - 2026-10-13
 
 - Support Filament 5 next to Filament 4, and Laravel 13. Laravel 11 is end-of-life and no longer tested.

@@ -67,6 +67,9 @@ jobs:
 
       - name: Install dependencies
         run: |
+          # Pint is not needed to run the tests. Every Pint release without a security
+          # advisory requires PHP 8.3, so it cannot be installed on the PHP 8.2 jobs.
+          composer remove laravel/pint --dev --no-interaction --no-update
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "filament/filament:${{ matrix.filament }}" --no-interaction --no-update
           composer update --${{ matrix.stability }} --prefer-dist --no-interaction
 
